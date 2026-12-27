@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-width: 320px;
+    font-family: Arial, sans-serif;
+}
+
+/* Remote user cursor */
+.tiptap .collaboration-carets__caret {
+    border-left: 2px solid #6366f1;
+    border-right: 2px solid #6366f1;
+    margin-left: -1px;
+    margin-right: -1px;
+    position: relative;
+    pointer-events: none;
+}
+
+/* Remote user name */
+.tiptap .collaboration-carets__label {
+    background-color: #6366f1;
+    border-radius: 4px 4px 4px 0;
+    color: white;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 2px 5px;
+    position: absolute;
+    left: -1px;
+    top: -1.5em;
+    white-space: nowrap;
+    pointer-events: none;
+}

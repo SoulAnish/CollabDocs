@@ -1,0 +1,159 @@
+
+.create-document {
+    margin-top: 30px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background-color: #f5f5f5;
+    border-radius: 10px;
+}
+
+.create-document h2 {
+    margin-bottom: 15px;
+}
+
+.create-document form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.create-document input,
+.create-document textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.create-document textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+.create-document button {
+    width: fit-content;
+    padding: 10px 20px;
+    background-color: #2563eb;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.create-document button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+.document-card button {
+    margin-top: 10px;
+    padding: 8px 16px;
+    background-color: #dc2626;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.document-card button:hover {
+    background-color: #b91c1c;
+}
+
+
+.edit-document {
+    margin-top: 25px;
+    margin-bottom: 25px;
+    padding: 20px;
+    background-color: #eaf2ff;
+    border-radius: 10px;
+}
+
+.edit-document h2 {
+    margin-bottom: 15px;
+}
+
+.edit-document form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.edit-document input,
+.edit-document textarea {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 15px;
+}
+
+.edit-document textarea {
+    min-height: 90px;
+}
+
+.edit-document button {
+    width: fit-content;
+    padding: 10px 18px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.edit-document button[type="submit"] {
+    background-color: #2563eb;
+    color: white;
+}
+
+.edit-document button[type="button"] {
+    background-color: #777;
+    color: white;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+    .create-document,
+    .edit-document {
+        margin-top: 20px;
+        margin-bottom: 20px;
+        padding: 16px;
+        width: 100%;
+    }
+
+    .create-document input,
+    .create-document textarea,
+    .edit-document input,
+    .edit-document textarea {
+        width: 100%;
+        font-size: 16px;
+    }
+
+    .create-document button,
+    .edit-document button {
+        width: 100%;
+        padding: 12px;
+    }
+
+    .document-card button {
+        padding: 10px 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .create-document,
+    .edit-document {
+        padding: 12px;
+        border-radius: 8px;
+    }
+
+    .create-document h2,
+    .edit-document h2 {
+        font-size: 20px;
+    }
+
+    .create-document form,
+    .edit-document form {
+        gap: 10px;
+    }
+
+    .document-card button {
+        width: 100%;
+    }
+}

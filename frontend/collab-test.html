@@ -1,0 +1,67 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CollabDocs - WebSocket Test</title>
+</head>
+<body>
+    <h1>CollabDocs WebSocket Test</h1>
+
+    <p>Type something below:</p>
+
+    <input
+        id="message"
+        placeholder="Start typing..."
+    />
+
+    <h3>Shared content:</h3>
+    <div id="content"></div>
+
+    <script type="module">
+        import * as Y from 'yjs';
+        import { WebsocketProvider } from 'y-websocket';
+
+        const ydoc = new Y.Doc();
+
+        const provider = new WebsocketProvider(
+            'ws://localhost:1234',
+            'collabdocs-test-room',
+            ydoc
+        );
+
+        const ytext = ydoc.getText('content');
+
+        const input = document.getElementById('message');
+        const content = document.getElementById('content');
+
+        input.addEventListener('input', () => {
+    const value = input.value;
+
+    ydoc.transact(() => {
+        ytext.delete(0, ytext.length);
+        ytext.insert(0, value);
+    });
+});
+
+       ytext.observe(() => {
+    console.log('Yjs updated:', ytext.toString());
+
+    input.value = ytext.toString();
+    content.textContent = ytext.toString();
+});
+       provider.on('status', event => {
+    console.log('Connection:', event.status);
+});
+
+provider.on('sync', isSynced => {
+    console.log('Document synced:', isSynced);
+});
+
+setTimeout(() => {
+    console.log('WebSocket connected:', provider.wsconnected);
+    console.log('Broadcast connected:', provider.bcconnected);
+    console.log('Document synced:', provider.synced);
+}, 2000);
+    </script>
+</body>
+</html>
