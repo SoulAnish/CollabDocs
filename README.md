@@ -16,6 +16,22 @@ A full-stack real-time collaborative document editor built with the MERN stack. 
 - **Persistent storage:** Store application data in MongoDB Atlas.
 - **Production deployment:** Serve the React frontend, Express API, and Yjs WebSocket service from one Render web service.
 
+
+## Screenshots
+
+### Dashboard
+![CollabDocs Dashboard](screenshots/dashboard.png)
+
+### Document Editor
+![Document Editor](screenshots/document-editor.png)
+
+### Real-Time Collaboration
+![Real-Time Collaboration](screenshots/collaboration.png)
+
+### Sharing and Permissions
+![Sharing and Permissions](screenshots/sharing-permissions.png)
+
+
 ## Tech Stack
 
 | Layer | Technologies |
